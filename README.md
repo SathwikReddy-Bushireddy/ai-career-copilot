@@ -55,6 +55,12 @@ AI Career Copilot is organized into an interactive console containing **six core
 
 ---
 
+## Live Demo
+
+https://ai-career-copilot-sathwik-reddy.streamlit.app/
+
+---
+
 ## 📂 Project Architecture
 
 ```directory
