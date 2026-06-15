@@ -53,19 +53,16 @@ inject_custom_css()
 render_sticky_header()
 
 # Retrieve API key
-api_key = os.getenv("GEMINI_API_KEY")
+api_key = st.secrets.get(
+    "GEMINI_API_KEY",
+    os.getenv("GEMINI_API_KEY")
+)
 if not api_key:
-    st.markdown("<div style='margin-top: 40px;'></div>", unsafe_allow_html=True)
-    api_key_input = st.text_input(
-        "Enter Gemini API Key to unlock Career Copilot:", 
-        type="password", 
-        help="Get your key from Google AI Studio: https://aistudio.google.com/"
+    st.error(
+        "GEMINI_API_KEY is not configured. "
+        "Please add it in Streamlit Cloud Secrets."
     )
-    if api_key_input:
-        api_key = api_key_input
-    else:
-        st.info("💡 Please configure your GEMINI_API_KEY in the `.env` file or paste it above to begin.")
-        st.stop()
+    st.stop()
 
 # =====================================================================
 # State Management Initialization
@@ -312,6 +309,10 @@ if st.session_state.resume_text is not None:
     elif active_section == "ATS Score Analyzer":
         st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
         st.markdown("<h3>🎯 ATS Match Score & Keyword Analyzer</h3>", unsafe_allow_html=True)
+        st.caption(
+            "⚠️ ATS scores are AI-generated estimates based on the job description "
+            "and resume content. They do not represent scores from actual ATS systems."
+        )
         st.markdown("Analyze how well your resume matches target qualifications using keywords and relevance calculations.")
         
         # Dual input methods: upload PDF or paste text
